@@ -74,6 +74,7 @@ export default function SettingsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
+        kicker="responsible talent intelligence"
         title="Trust, Governance & Methodology"
         subtitle="Configure matching weights, inspect responsible data commitments, review scoring methodology, and verify honest mocked-vs-functional disclosures."
       />
@@ -83,19 +84,19 @@ export default function SettingsPage() {
         <Card className="space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <SlidersHorizontal className="w-4 h-4 text-indigo-600" />
-              <h2 className="text-sm font-semibold text-slate-900">
+              <SlidersHorizontal className="w-4 h-4 text-[#5B4F82]" />
+              <h2 className="text-base font-semibold text-[#292524]">
                 Matching Engine Scoring Weights
               </h2>
             </div>
             <button
               onClick={() => setScoringWeights(DEFAULT_SCORING_WEIGHTS)}
-              className="text-xs font-medium text-indigo-600 hover:underline"
+              className="text-xs font-medium text-[#5B4F82] hover:underline"
             >
               Restore Defaults
             </button>
           </div>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[#78716C]">
             Controls relative ranking among candidates who pass mandatory skill proficiency and availability gates.
           </p>
           <div className="space-y-3">
@@ -106,9 +107,9 @@ export default function SettingsPage() {
               { key: 'experience', label: 'Relevant Project Experience (Default 15%)' },
             ].map((item) => (
               <div key={item.key}>
-                <div className="flex justify-between text-xs font-medium text-slate-700 mb-1">
+                <div className="flex justify-between text-xs font-medium text-[#292524] mb-1">
                   <span>{item.label}</span>
-                  <span className="text-indigo-600 tabular-nums">{scoringWeights[item.key]}%</span>
+                  <span className="text-[#4E4570] tabular-nums">{scoringWeights[item.key]}%</span>
                 </div>
                 <input
                   type="range"
@@ -122,7 +123,7 @@ export default function SettingsPage() {
                       [item.key]: Number(e.target.value),
                     }))
                   }
-                  className="w-full accent-indigo-600"
+                  className="w-full accent-[#8E84B8]"
                 />
               </div>
             ))}
@@ -132,44 +133,44 @@ export default function SettingsPage() {
         {/* System Status & Reset */}
         <Card className="space-y-4">
           <div className="flex items-center gap-2">
-            <Database className="w-4 h-4 text-indigo-600" />
-            <h2 className="text-sm font-semibold text-slate-900">Environment &amp; Demo State</h2>
+            <Database className="w-4 h-4 text-[#35523C]" />
+            <h2 className="text-base font-semibold text-[#292524]">Environment &amp; Demo State</h2>
           </div>
 
           <div className="space-y-2.5 text-xs">
-            <div className="flex items-center justify-between p-3 rounded-lg bg-slate-50 border border-slate-200">
-              <span className="text-slate-600">Organization Tenant</span>
-              <span className="font-semibold text-slate-900">{organizationName}</span>
+            <div className="flex items-center justify-between p-3.5 rounded-2xl bg-[#FDFCF8] border border-[#EAE7E1]">
+              <span className="text-[#78716C]">Organization Tenant</span>
+              <span className="font-semibold text-[#292524]">{organizationName}</span>
             </div>
-            <div className="flex items-center justify-between p-3 rounded-lg bg-slate-50 border border-slate-200">
-              <span className="text-slate-600">Persistence Backend</span>
+            <div className="flex items-center justify-between p-3.5 rounded-2xl bg-[#FDFCF8] border border-[#EAE7E1]">
+              <span className="text-[#78716C]">Persistence Backend</span>
               <Badge variant="emerald">{storageMode}</Badge>
             </div>
-            <div className="flex items-center justify-between p-3 rounded-lg bg-slate-50 border border-slate-200">
-              <span className="text-slate-600">Extraction &amp; Requirement AI</span>
-              <Badge variant="blue">Deterministic Local Engine (Gemini Proxy Optional)</Badge>
+            <div className="flex items-center justify-between p-3.5 rounded-2xl bg-[#FDFCF8] border border-[#EAE7E1]">
+              <span className="text-[#78716C]">Extraction &amp; Requirement AI</span>
+              <Badge variant="indigo">Deterministic Local Engine (Gemini Proxy Optional)</Badge>
             </div>
           </div>
 
-          <div className="pt-2 border-t border-slate-100">
+          <div className="pt-2 border-t border-[#EAE7E1]">
             <div className="flex items-center justify-between gap-4">
               <div>
-                <div className="text-xs font-semibold text-slate-900">Reset Demo Workspace</div>
-                <div className="text-[11px] text-slate-500">
+                <div className="text-xs font-semibold text-[#292524]">Reset Demo Workspace</div>
+                <div className="text-[11px] text-[#78716C]">
                   Restores all 60 Nimbus Retail employees, projects, and approvals to initial state.
                 </div>
               </div>
               <button
                 onClick={handleReset}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 shrink-0"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-full border border-[#FFB7B2] bg-[#FFF0EE] text-[#8F3E39] hover:bg-[#FFB7B2]/55 shrink-0 transition-colors"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 Reset Demo Data
               </button>
             </div>
             {resetDone && (
-              <div className="mt-3 p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+              <div className="mt-3 p-3 rounded-2xl bg-[#E8EFE8] border border-[#C5DBC7] text-xs text-[#2D5A39] flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 shrink-0" />
                 Demo dataset restored cleanly.
               </div>
             )}
@@ -178,11 +179,11 @@ export default function SettingsPage() {
       </div>
 
       {/* Trust & Governance Commitments */}
-      <Card>
+      <Card className="bg-linear-to-b from-[#E8EFE8]/45 to-white">
         <div className="flex items-center justify-between flex-wrap gap-2 mb-4">
           <div className="flex items-center gap-2">
-            <Lock className="w-4 h-4 text-emerald-600" />
-            <h2 className="text-sm font-semibold text-slate-900">
+            <Lock className="w-4 h-4 text-[#2D5A39]" />
+            <h2 className="text-base font-semibold text-[#292524]">
               Trust &amp; Governance — Responsible Use of Data
             </h2>
           </div>
@@ -204,9 +205,9 @@ export default function SettingsPage() {
           ].map((rule, i) => (
             <div
               key={i}
-              className="p-3.5 rounded-xl bg-emerald-50/40 border border-emerald-200/70 flex items-start gap-2.5 text-slate-700"
+              className="p-3.5 rounded-[20px] bg-white border border-[#EAE7E1] flex items-start gap-2.5 text-[#292524]"
             >
-              <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+              <ShieldCheck className="w-4 h-4 text-[#2D5A39] shrink-0 mt-0.5" />
               <span>{rule}</span>
             </div>
           ))}
@@ -215,16 +216,16 @@ export default function SettingsPage() {
 
       {/* Methodology Panel & Mocked vs Functional Disclosure */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card className="space-y-3">
+        <Card className="space-y-3 bg-linear-to-b from-[#EFEDF4]/45 to-white">
           <div className="flex items-center gap-2 mb-1">
-            <BookOpenCheck className="w-4 h-4 text-indigo-600" />
-            <h2 className="text-sm font-semibold text-slate-900">Core Methodology Panel</h2>
+            <BookOpenCheck className="w-4 h-4 text-[#5B4F82]" />
+            <h2 className="text-base font-semibold text-[#292524]">Core Methodology Panel</h2>
           </div>
           <div className="space-y-2.5">
             {METHODOLOGY_ITEMS.map((m) => (
-              <div key={m.title} className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs">
-                <div className="font-semibold text-slate-900">{m.title}</div>
-                <p className="text-slate-600 mt-1 leading-relaxed">{m.detail}</p>
+              <div key={m.title} className="p-3.5 rounded-[20px] bg-white border border-[#EAE7E1] text-xs">
+                <div className="font-semibold text-[#292524]">{m.title}</div>
+                <p className="text-[#78716C] mt-1 leading-relaxed">{m.detail}</p>
               </div>
             ))}
           </div>
@@ -232,12 +233,12 @@ export default function SettingsPage() {
 
         <Card>
           <div className="flex items-center gap-2 mb-3">
-            <FileSpreadsheet className="w-4 h-4 text-indigo-600" />
+            <FileSpreadsheet className="w-4 h-4 text-[#8F3E39]" />
             <div>
-              <h2 className="text-sm font-semibold text-slate-900">
+              <h2 className="text-base font-semibold text-[#292524]">
                 Demo Methodology &amp; Data Sources
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#78716C]">
                 Transparent disclosure of functional logic vs. synthetic demo datasets.
               </p>
             </div>
@@ -245,16 +246,16 @@ export default function SettingsPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                  <th className="py-2 pr-3">Component</th>
-                  <th className="py-2 pl-3">Implementation</th>
+                <tr className="border-b border-[#EAE7E1] text-[11px] font-semibold uppercase tracking-wider text-[#78716C]">
+                  <th className="py-2.5 pr-3">Component</th>
+                  <th className="py-2.5 pl-3">Implementation</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#EAE7E1]">
                 {DISCLOSURE_ROWS.map(([comp, impl]) => (
-                  <tr key={comp} className="hover:bg-slate-50/70">
-                    <td className="py-2.5 pr-3 font-semibold text-slate-900 whitespace-nowrap">{comp}</td>
-                    <td className="py-2.5 pl-3 text-slate-600">{impl}</td>
+                  <tr key={comp} className="hover:bg-[#FDFCF8] transition-colors">
+                    <td className="py-3 pr-3 font-semibold text-[#292524] whitespace-nowrap">{comp}</td>
+                    <td className="py-3 pl-3 text-[#78716C]">{impl}</td>
                   </tr>
                 ))}
               </tbody>

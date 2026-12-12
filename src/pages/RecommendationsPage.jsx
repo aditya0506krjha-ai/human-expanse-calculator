@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  Lightbulb,
   ArrowRight,
   Calculator,
   Layers,
@@ -19,7 +18,6 @@ export default function RecommendationsPage() {
   const [typeFilter, setTypeFilter] = useState('ALL');
   const [projectFilter, setProjectFilter] = useState('ALL');
 
-  // Interactive ROI Calculator (clearly labeled illustrative assumptions)
   const [extCost, setExtCost] = useState(18000);
   const [extWeeks, setExtWeeks] = useState(7);
   const [rolesFilledInternally, setRolesFilledInternally] = useState(4);
@@ -53,16 +51,20 @@ export default function RecommendationsPage() {
     [recommendations]
   );
 
+  const inputCls =
+    'mt-1 w-full px-3.5 py-2 bg-[#FDFCF8] text-[#292524] border border-[#EAE7E1] rounded-2xl focus:outline-none focus:bg-white focus:border-[#B9CEBA]';
+
   return (
     <div className="space-y-8">
       <PageHeader
+        kicker="recommendations before decisions"
         title="Train / Move / Hire Recommendations & Business Value"
         subtitle="Actionable staffing strategies per unresolved project requirement, paired with illustrative ROI modeling and authorized integration architecture."
       />
 
       {/* Disclaimer Banner */}
-      <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2.5">
-        <Info className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+      <div className="p-4 rounded-[22px] bg-[#FDF4E7] border border-[#EFE0C5] text-xs text-[#85581C] flex items-start gap-2.5">
+        <Info className="w-4 h-4 shrink-0 mt-0.5" />
         <div>
           <strong>Illustrative Demo Assumptions:</strong> Cost figures, training durations, and recruitment cycle savings shown below are illustrative demo assumptions for hackathon evaluation, not audited financial data.
         </div>
@@ -72,18 +74,18 @@ export default function RecommendationsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex flex-wrap gap-2">
           {[
-            { key: 'ALL', label: `All (${recommendations.length})` },
-            { key: 'MOVE', label: `Internal Move (${counts.MOVE})` },
-            { key: 'TRAIN', label: `Train / Upskill (${counts.TRAIN})` },
-            { key: 'HIRE', label: `External Hire (${counts.HIRE})` },
+            { key: 'ALL', label: `All (${recommendations.length})`, activeCls: 'bg-[#292524] text-[#FDFCF8]' },
+            { key: 'MOVE', label: `Internal Move (${counts.MOVE})`, activeCls: 'bg-[#E8EFE8] text-[#2D5A39] border-[#C5DBC7]' },
+            { key: 'TRAIN', label: `Train / Upskill (${counts.TRAIN})`, activeCls: 'bg-[#EFEDF4] text-[#4E4570] border-[#DCD7EA]' },
+            { key: 'HIRE', label: `External Hire (${counts.HIRE})`, activeCls: 'bg-[#FFF0EE] text-[#8F3E39] border-[#FFB7B2]' },
           ].map((btn) => (
             <button
               key={btn.key}
               onClick={() => setTypeFilter(btn.key)}
-              className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors ${
+              className={`px-4 py-2 rounded-full text-xs font-semibold border transition-colors ${
                 typeFilter === btn.key
-                  ? 'bg-indigo-600 text-white'
-                  : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
+                  ? btn.activeCls
+                  : 'bg-white border-[#EAE7E1] text-[#78716C] hover:text-[#292524] hover:bg-[#F7F5EF]'
               }`}
             >
               {btn.label}
@@ -94,7 +96,7 @@ export default function RecommendationsPage() {
         <select
           value={projectFilter}
           onChange={(e) => setProjectFilter(e.target.value)}
-          className="px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg"
+          className="px-4 py-2 text-xs bg-white text-[#292524] border border-[#EAE7E1] rounded-full"
         >
           <option value="ALL">All Projects</option>
           {projects.map((p) => (
@@ -106,12 +108,18 @@ export default function RecommendationsPage() {
       </div>
 
       {/* Recommendation Cards */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {filteredRecs.map((rec) => {
           const badgeVariant =
-            rec.type === 'MOVE' ? 'emerald' : rec.type === 'TRAIN' ? 'blue' : 'rose';
+            rec.type === 'MOVE' ? 'emerald' : rec.type === 'TRAIN' ? 'indigo' : 'coral';
+          const surfaceWash =
+            rec.type === 'MOVE'
+              ? 'bg-linear-to-b from-[#E8EFE8]/45 to-white'
+              : rec.type === 'TRAIN'
+              ? 'bg-linear-to-b from-[#EFEDF4]/55 to-white'
+              : 'bg-linear-to-b from-[#FFF0EE]/55 to-white';
           return (
-            <Card key={rec.id} className="flex flex-col justify-between space-y-4">
+            <Card key={rec.id} className={`flex flex-col justify-between space-y-4 ${surfaceWash}`}>
               <div className="space-y-3">
                 <div className="flex items-start justify-between gap-2">
                   <div>
@@ -119,39 +127,39 @@ export default function RecommendationsPage() {
                       <Badge variant={badgeVariant}>{rec.type}</Badge>
                       <Badge variant="neutral">{rec.status}</Badge>
                     </div>
-                    <h3 className="text-base font-semibold text-slate-900 mt-1.5">
+                    <h3 className="text-base font-semibold text-[#292524] mt-2">
                       {rec.roleTitle}
                     </h3>
-                    <div className="text-xs text-slate-500">{rec.projectName}</div>
+                    <div className="text-xs text-[#78716C]">{rec.projectName}</div>
                   </div>
                   <div className="text-right text-xs">
-                    <div className="text-slate-500">Est. Cost (Illustrative)</div>
-                    <div className="font-bold text-slate-900 tabular-nums">
+                    <div className="text-[#78716C]">Est. Cost (Illustrative)</div>
+                    <div className="font-semibold text-base text-[#292524] tabular-nums">
                       ${rec.estimatedCost.toLocaleString()}
                     </div>
                   </div>
                 </div>
 
-                <p className="text-xs text-slate-700 leading-relaxed">{rec.reason}</p>
+                <p className="text-xs text-[#292524] leading-relaxed">{rec.reason}</p>
 
-                <div className="grid grid-cols-2 gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200/70 text-xs">
+                <div className="grid grid-cols-2 gap-3 p-3.5 rounded-[18px] bg-[#FDFCF8] border border-[#EAE7E1] text-xs">
                   <div>
-                    <span className="text-slate-500 block text-[11px]">Estimated Timeline</span>
-                    <span className="font-medium text-slate-900">{rec.estimatedTime}</span>
+                    <span className="text-[#78716C] block text-[11px]">Estimated Timeline</span>
+                    <span className="font-medium text-[#292524]">{rec.estimatedTime}</span>
                   </div>
                   <div>
-                    <span className="text-slate-500 block text-[11px]">Confidence / Limits</span>
-                    <span className="font-medium text-slate-900">{rec.confidence}</span>
+                    <span className="text-[#78716C] block text-[11px]">Confidence / Limits</span>
+                    <span className="font-medium text-[#292524]">{rec.confidence}</span>
                   </div>
                 </div>
 
                 <div>
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[#78716C] mb-1.5">
                     Employees Considered
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {rec.employeesConsidered.length === 0 ? (
-                      <span className="text-xs text-slate-500 italic">
+                      <span className="text-xs text-[#78716C] italic">
                         No internal candidates near threshold
                       </span>
                     ) : (
@@ -159,7 +167,7 @@ export default function RecommendationsPage() {
                         <button
                           key={c.employee.id}
                           onClick={() => navigate(`/employees/${c.employee.id}`)}
-                          className="px-2.5 py-1 rounded-md bg-white border border-slate-200 hover:border-indigo-300 text-xs text-slate-800 font-medium"
+                          className="px-3 py-1 rounded-full bg-white border border-[#EAE7E1] hover:border-[#C9C2DF] text-xs text-[#292524] font-medium transition-colors"
                         >
                           {c.employee.name} ({c.matchScore}% • {c.employee.availabilityPct}% avail)
                         </button>
@@ -169,11 +177,11 @@ export default function RecommendationsPage() {
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                <span className="text-slate-600">{rec.expectedOutcome}</span>
+              <div className="pt-3 border-t border-[#EAE7E1] flex items-center justify-between text-xs">
+                <span className="text-[#78716C]">{rec.expectedOutcome}</span>
                 <button
                   onClick={() => navigate(`/matching?project=${rec.projectId}`)}
-                  className="inline-flex items-center gap-1 font-semibold text-indigo-600 hover:text-indigo-800 shrink-0 ml-2"
+                  className="inline-flex items-center gap-1 font-semibold text-[#292524] hover:text-[#8F3E39] shrink-0 ml-2"
                 >
                   Review
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -188,120 +196,124 @@ export default function RecommendationsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 pt-2">
         <Card className="lg:col-span-2 space-y-4">
           <div className="flex items-center gap-2">
-            <Calculator className="w-4 h-4 text-indigo-600" />
-            <h2 className="text-base font-semibold text-slate-900">
-              Interactive Workforce ROI Calculator (Illustrative)
-            </h2>
+            <div className="p-2 rounded-2xl bg-[#E8EFE8] border border-[#D0DFD1]">
+              <Calculator className="w-4 h-4 text-[#2D5A39]" />
+            </div>
+            <div>
+              <h2 className="text-base font-semibold text-[#292524]">
+                Interactive Workforce ROI Calculator (Illustrative)
+              </h2>
+              <p className="text-xs text-[#78716C]">
+                Adjust planning assumptions to model illustrative financial and speed-to-staffing impact for Nimbus Retail.
+              </p>
+            </div>
           </div>
-          <p className="text-xs text-slate-500">
-            Adjust planning assumptions to model illustrative financial and speed-to-staffing impact for Nimbus Retail.
-          </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <label className="text-xs">
-              <span className="text-slate-600 font-medium">External Hire / Contractor Cost ($)</span>
+              <span className="text-[#292524] font-medium">External Hire / Contractor Cost ($)</span>
               <input
                 type="number"
                 value={extCost}
                 onChange={(e) => setExtCost(Number(e.target.value) || 0)}
-                className="mt-1 w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg"
+                className={inputCls}
               />
             </label>
             <label className="text-xs">
-              <span className="text-slate-600 font-medium">External Time-to-Fill (Weeks)</span>
+              <span className="text-[#292524] font-medium">External Time-to-Fill (Weeks)</span>
               <input
                 type="number"
                 value={extWeeks}
                 onChange={(e) => setExtWeeks(Number(e.target.value) || 1)}
-                className="mt-1 w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg"
+                className={inputCls}
               />
             </label>
             <label className="text-xs">
-              <span className="text-slate-600 font-medium">Internal Roles Filled</span>
+              <span className="text-[#292524] font-medium">Internal Roles Filled</span>
               <input
                 type="number"
                 value={rolesFilledInternally}
                 onChange={(e) => setRolesFilledInternally(Number(e.target.value) || 0)}
-                className="mt-1 w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg"
+                className={inputCls}
               />
             </label>
             <label className="text-xs">
-              <span className="text-slate-600 font-medium">Avg Upskilling Cost ($)</span>
+              <span className="text-[#292524] font-medium">Avg Upskilling Cost ($)</span>
               <input
                 type="number"
                 value={avgTrainingCost}
                 onChange={(e) => setAvgTrainingCost(Number(e.target.value) || 0)}
-                className="mt-1 w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg"
+                className={inputCls}
               />
             </label>
             <label className="text-xs sm:col-span-2">
-              <span className="text-slate-600 font-medium">
+              <span className="text-[#292524] font-medium">
                 Weekly Delivery Value per Staffed Role ($)
               </span>
               <input
                 type="number"
                 value={weeklyProductivityGain}
                 onChange={(e) => setWeeklyProductivityGain(Number(e.target.value) || 0)}
-                className="mt-1 w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg"
+                className={inputCls}
               />
             </label>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-            <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
-              <div className="text-[11px] text-emerald-800">Hiring Cost Avoided*</div>
-              <div className="text-lg font-bold text-emerald-900 tabular-nums">
+            <div className="p-4 rounded-[20px] bg-[#E8EFE8] border border-[#D0DFD1]">
+              <div className="text-[11px] text-[#2D5A39]">Hiring Cost Avoided*</div>
+              <div className="text-lg font-semibold text-[#292524] tabular-nums mt-0.5">
                 ${roiStats.grossHiringAvoided.toLocaleString()}
               </div>
             </div>
-            <div className="p-3.5 rounded-xl bg-blue-50 border border-blue-200">
-              <div className="text-[11px] text-blue-800">Productivity Gain*</div>
-              <div className="text-lg font-bold text-blue-900 tabular-nums">
+            <div className="p-4 rounded-[20px] bg-[#EFEDF4] border border-[#DCD7EA]">
+              <div className="text-[11px] text-[#4E4570]">Productivity Gain*</div>
+              <div className="text-lg font-semibold text-[#292524] tabular-nums mt-0.5">
                 ${roiStats.productivitySaved.toLocaleString()}
               </div>
             </div>
-            <div className="p-3.5 rounded-xl bg-slate-100 border border-slate-200">
-              <div className="text-[11px] text-slate-600">Time Saved*</div>
-              <div className="text-lg font-bold text-slate-900 tabular-nums">
+            <div className="p-4 rounded-[20px] bg-[#FDFCF8] border border-[#EAE7E1]">
+              <div className="text-[11px] text-[#78716C]">Time Saved*</div>
+              <div className="text-lg font-semibold text-[#292524] tabular-nums mt-0.5">
                 {roiStats.totalWeeksSaved} role-weeks
               </div>
             </div>
-            <div className="p-3.5 rounded-xl bg-indigo-600 text-white">
-              <div className="text-[11px] text-indigo-100">Net Illustrative Benefit*</div>
-              <div className="text-lg font-bold tabular-nums">
+            <div className="p-4 rounded-[20px] bg-[#FFB7B2]/60 border border-[#FFB7B2] text-[#292524]">
+              <div className="text-[11px] text-[#8F3E39] font-medium">Net Illustrative Benefit*</div>
+              <div className="text-lg font-semibold tabular-nums mt-0.5">
                 ${roiStats.netBenefit.toLocaleString()}
               </div>
             </div>
           </div>
         </Card>
 
-        <Card className="space-y-4">
+        <Card className="space-y-4 bg-linear-to-b from-[#EFEDF4]/55 to-white">
           <div className="flex items-center gap-2">
-            <Users className="w-4 h-4 text-indigo-600" />
-            <h2 className="text-sm font-semibold text-slate-900">SaaS Model & Buyers</h2>
+            <Users className="w-4 h-4 text-[#5B4F82]" />
+            <h2 className="text-sm font-semibold text-[#292524]">SaaS Model &amp; Buyers</h2>
           </div>
-          <div className="space-y-2.5 text-xs">
+          <div className="space-y-3 text-xs">
             <div>
-              <span className="font-semibold text-slate-800">Target Buyers:</span>
-              <p className="text-slate-600 mt-0.5">
+              <span className="font-semibold text-[#292524]">Target Buyers:</span>
+              <p className="text-[#78716C] mt-0.5">
                 CHRO / HR Leadership, Heads of L&amp;D, Business Unit Leaders, Enterprise COO/CTO.
               </p>
             </div>
             <div>
-              <span className="font-semibold text-slate-800">Daily Users:</span>
-              <p className="text-slate-600 mt-0.5">
+              <span className="font-semibold text-[#292524]">Daily Users:</span>
+              <p className="text-[#78716C] mt-0.5">
                 Project Leads, HR Business Partners, Talent Acquisition, and Employees ({employees.length} profiles).
               </p>
             </div>
-            <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
-              <span className="font-semibold text-slate-800">Illustrative Pricing &amp; Packaging:</span>
-              <p className="text-slate-600 mt-0.5">
+            <div className="p-3.5 rounded-[18px] bg-white border border-[#EAE7E1]">
+              <span className="font-semibold text-[#292524]">Illustrative Pricing &amp; Packaging:</span>
+              <p className="text-[#78716C] mt-0.5">
                 Growth Tier: $12/employee/mo • Enterprise Intelligence Tier: $22/employee/mo • Optional Integration &amp; Custom Analytics add-on packages.
               </p>
             </div>
             <div>
-              <span className="font-semibold text-slate-800">Why Employees Update Profiles:</span>
-              <p className="text-slate-600 mt-0.5">
+              <span className="font-semibold text-[#292524]">Why Employees Update Profiles:</span>
+              <p className="text-[#78716C] mt-0.5">
                 Visibility into stretch projects, internal mobility ahead of external hires, and personalized upskilling paths.
               </p>
             </div>
@@ -312,7 +324,7 @@ export default function RecommendationsPage() {
       {/* First-Customer Acquisition Strategy */}
       <Card>
         <div className="flex items-center justify-between flex-wrap gap-2 mb-4">
-          <h2 className="text-sm font-semibold text-slate-900">
+          <h2 className="text-base font-semibold text-[#292524]">
             First-Customer Acquisition Strategy (Land &amp; Expand)
           </h2>
           <Badge variant="indigo">5-Step Pilot Playbook</Badge>
@@ -324,10 +336,15 @@ export default function RecommendationsPage() {
             ['3. Live Staffing Case', 'Run one high-priority internal staffing initiative before external contracting.'],
             ['4. Measure Impact', 'Quantify internal fill rate, hidden talent discovered, and recruitment weeks saved.'],
             ['5. Dept Expansion', 'Roll out across Engineering, Operations, Finance, and Analytics business units.'],
-          ].map(([title, desc]) => (
-            <div key={title} className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-              <div className="font-semibold text-indigo-700">{title}</div>
-              <p className="text-slate-600 mt-1 leading-relaxed">{desc}</p>
+          ].map(([title, desc], i) => (
+            <div
+              key={title}
+              className={`p-3.5 rounded-[20px] border border-[#EAE7E1] ${
+                i % 2 === 0 ? 'bg-[#E8EFE8]/45' : 'bg-[#EFEDF4]/45'
+              }`}
+            >
+              <div className="font-semibold text-[#292524]">{title}</div>
+              <p className="text-[#78716C] mt-1 leading-relaxed">{desc}</p>
             </div>
           ))}
         </div>
@@ -337,8 +354,8 @@ export default function RecommendationsPage() {
       <Card>
         <div className="flex items-center justify-between flex-wrap gap-2 mb-4">
           <div className="flex items-center gap-2">
-            <Layers className="w-4 h-4 text-indigo-600" />
-            <h2 className="text-sm font-semibold text-slate-900">
+            <Layers className="w-4 h-4 text-[#5B4F82]" />
+            <h2 className="text-base font-semibold text-[#292524]">
               Enterprise Integration Roadmap (Authorized Work Data Only)
             </h2>
           </div>
@@ -370,10 +387,10 @@ export default function RecommendationsPage() {
               scope: 'Authorized repository metadata & tech-stack summaries with employee consent.',
             },
           ].map((item) => (
-            <div key={item.name} className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
-              <div className="font-semibold text-slate-900">{item.name}</div>
-              <div className="text-[11px] text-indigo-700 font-medium mt-0.5">{item.tools}</div>
-              <p className="text-slate-600 mt-1.5 leading-relaxed">{item.scope}</p>
+            <div key={item.name} className="p-4 rounded-[20px] bg-[#FDFCF8] border border-[#EAE7E1]">
+              <div className="font-semibold text-[#292524]">{item.name}</div>
+              <div className="text-[11px] text-[#4E4570] font-medium mt-0.5">{item.tools}</div>
+              <p className="text-[#78716C] mt-1.5 leading-relaxed">{item.scope}</p>
             </div>
           ))}
         </div>

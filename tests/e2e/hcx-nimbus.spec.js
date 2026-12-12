@@ -29,9 +29,13 @@ const attachErrorListeners = (page) => {
 
 test.describe('Human Capital Exchange (HCX) — Nimbus Retail E2E Suite', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/');
-    await page.evaluate(() => localStorage.clear());
-    await page.reload();
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.evaluate(async () => {
+      localStorage.clear();
+      await document.fonts.ready;
+    });
+    await page.reload({ waitUntil: 'networkidle' });
+    await page.evaluate(() => document.fonts.ready);
   });
 
   test('1. Overview dashboard loads, renders KPIs & Recharts charts without console errors', async ({ page }) => {

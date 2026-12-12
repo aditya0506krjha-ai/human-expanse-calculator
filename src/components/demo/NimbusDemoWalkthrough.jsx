@@ -94,35 +94,35 @@ export default function NimbusDemoWalkthrough() {
 
   if (!demoModalOpen && dockVisible) {
     return (
-      <div className="fixed bottom-4 right-4 z-40 max-w-sm w-[calc(100vw-2rem)] bg-slate-900 text-white rounded-xl border border-slate-700 shadow-2xl p-3.5">
+      <div className="fixed bottom-4 right-4 z-40 max-w-sm w-[calc(100vw-2rem)] bg-white text-[#292524] rounded-[24px] border border-[#EAE7E1] shadow-[0_14px_34px_-6px_rgba(41,37,36,0.14)] p-4">
         <div className="flex items-center justify-between gap-2 mb-1.5">
-          <div className="flex items-center gap-1.5 text-[11px] font-semibold text-indigo-300 uppercase tracking-wider">
-            <Compass className="w-3.5 h-3.5" />
+          <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#8F3E39] uppercase tracking-wider">
+            <Compass className="w-3.5 h-3.5 text-[#F29C96]" />
             Demo Step {current.step} / {DEMO_STEPS.length}
           </div>
           <div className="flex items-center gap-2">
             <button
               onClick={() => setDemoModalOpen(true)}
-              className="text-[11px] text-slate-300 hover:text-white underline"
+              className="text-[11px] text-[#78716C] hover:text-[#292524] underline"
             >
               All Steps
             </button>
             <button
               onClick={() => setDockVisible(false)}
-              className="text-slate-400 hover:text-white p-0.5"
+              className="text-[#78716C] hover:text-[#292524] p-0.5"
               aria-label="Hide demo dock"
             >
               <X className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>
-        <div className="text-xs font-semibold text-white">{current.title}</div>
-        <p className="text-[11px] text-slate-300 mt-1 leading-snug">{current.summary}</p>
+        <div className="text-xs font-semibold text-[#292524]">{current.title}</div>
+        <p className="text-[11px] text-[#78716C] mt-1 leading-snug">{current.summary}</p>
         <div className="mt-3 flex items-center justify-between gap-2">
           <button
             onClick={() => handleStepTo(activeIdx - 1)}
             disabled={activeIdx === 0}
-            className="px-2.5 py-1 text-[11px] rounded bg-slate-800 hover:bg-slate-700 disabled:opacity-40"
+            className="px-3 py-1 text-[11px] rounded-full bg-[#F6F4EF] border border-[#EAE7E1] text-[#292524] hover:bg-[#E8EFE8] disabled:opacity-40"
           >
             Prev
           </button>
@@ -131,8 +131,8 @@ export default function NimbusDemoWalkthrough() {
               <button
                 key={s.step}
                 onClick={() => handleStepTo(idx)}
-                className={`w-2 h-2 rounded-full ${
-                  idx === activeIdx ? 'bg-indigo-400' : idx < activeIdx ? 'bg-emerald-400' : 'bg-slate-600'
+                className={`w-2 h-2 rounded-full transition-colors ${
+                  idx === activeIdx ? 'bg-[#F29C96]' : idx < activeIdx ? 'bg-[#6B8F71]' : 'bg-[#EAE7E1]'
                 }`}
                 title={`Step ${s.step}: ${s.title}`}
               />
@@ -141,7 +141,7 @@ export default function NimbusDemoWalkthrough() {
           {activeIdx < DEMO_STEPS.length - 1 ? (
             <button
               onClick={() => handleStepTo(activeIdx + 1)}
-              className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold rounded bg-indigo-600 hover:bg-indigo-500"
+              className="inline-flex items-center gap-1 px-3 py-1 text-[11px] font-semibold rounded-full bg-[#FFB7B2] hover:bg-[#FFA49E] text-[#292524] transition-colors"
             >
               Next ({activeIdx + 2})
               <ArrowRight className="w-3 h-3" />
@@ -149,7 +149,7 @@ export default function NimbusDemoWalkthrough() {
           ) : (
             <button
               onClick={() => setDockVisible(false)}
-              className="px-2.5 py-1 text-[11px] font-semibold rounded bg-emerald-600 hover:bg-emerald-500"
+              className="px-3 py-1 text-[11px] font-semibold rounded-full bg-[#E8EFE8] text-[#2D5A39] hover:bg-[#D5E3D6]"
             >
               Finish Demo
             </button>
@@ -160,19 +160,21 @@ export default function NimbusDemoWalkthrough() {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-2xl w-full overflow-hidden">
-        <div className="flex items-center justify-between px-6 py-4 bg-slate-900 text-white">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#292524]/30 backdrop-blur-xs p-4">
+      <div className="bg-white rounded-[28px] border border-[#EAE7E1] shadow-[0_24px_56px_-12px_rgba(41,37,36,0.18)] max-w-2xl w-full overflow-hidden">
+        <div className="flex items-center justify-between px-6 py-4 bg-[#FDFCF8] text-[#292524] border-b border-[#EAE7E1]">
           <div className="flex items-center gap-2.5">
-            <Compass className="w-5 h-5 text-indigo-400" />
+            <div className="p-2 rounded-2xl bg-[#FFF0EE] border border-[#FFB7B2]">
+              <Compass className="w-4 h-4 text-[#8F3E39]" />
+            </div>
             <div>
               <h2 className="text-sm font-semibold">Nimbus Retail — 5-Minute Guided Demo (8 Steps)</h2>
-              <p className="text-xs text-slate-400">Demand Forecasting Dashboard • 60-Employee Workforce</p>
+              <p className="text-xs text-[#78716C]">Demand Forecasting Dashboard • 60-Employee Workforce</p>
             </div>
           </div>
           <button
             onClick={() => setDemoModalOpen(false)}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+            className="p-1.5 rounded-full text-[#78716C] hover:text-[#292524] hover:bg-[#F6F4EF] transition-colors"
             aria-label="Close demo guide"
           >
             <X className="w-4 h-4" />
@@ -187,23 +189,23 @@ export default function NimbusDemoWalkthrough() {
                 onClick={() => setActiveIdx(idx)}
                 className={`h-2 rounded-full transition-colors ${
                   idx === activeIdx
-                    ? 'bg-indigo-600'
+                    ? 'bg-[#F29C96]'
                     : idx < activeIdx
-                    ? 'bg-emerald-500'
-                    : 'bg-slate-200 hover:bg-slate-300'
+                    ? 'bg-[#6B8F71]'
+                    : 'bg-[#EAE7E1] hover:bg-[#D7D2C8]'
                 }`}
                 title={`Step ${s.step}: ${s.title}`}
               />
             ))}
           </div>
 
-          <div className="bg-slate-50 border border-slate-200 rounded-xl p-5">
-            <div className="flex items-center gap-2 text-xs font-semibold text-indigo-600 uppercase tracking-wider">
+          <div className="bg-linear-to-br from-[#E8EFE8]/70 via-[#EFEDF4]/60 to-[#FFF0EE]/50 border border-[#EAE7E1] rounded-[22px] p-5">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#8F3E39] uppercase tracking-wider">
               <Sparkles className="w-3.5 h-3.5" />
               Step {current.step} of {DEMO_STEPS.length}
             </div>
-            <h3 className="text-lg font-semibold text-slate-900 mt-1">{current.title}</h3>
-            <p className="text-sm text-slate-600 mt-2 leading-relaxed">{current.summary}</p>
+            <h3 className="text-lg font-semibold text-[#292524] mt-1">{current.title}</h3>
+            <p className="text-sm text-[#78716C] mt-2 leading-relaxed">{current.summary}</p>
           </div>
 
           <div className="mt-5 space-y-1.5 max-h-56 overflow-y-auto pr-1">
@@ -211,37 +213,37 @@ export default function NimbusDemoWalkthrough() {
               <button
                 key={s.step}
                 onClick={() => setActiveIdx(idx)}
-                className={`w-full text-left px-3.5 py-2 rounded-lg border text-xs flex items-center justify-between transition-colors ${
+                className={`w-full text-left px-3.5 py-2.5 rounded-2xl border text-xs flex items-center justify-between transition-colors ${
                   idx === activeIdx
-                    ? 'border-indigo-300 bg-indigo-50/70 text-indigo-950 font-medium'
-                    : 'border-slate-200 hover:bg-slate-50 text-slate-600'
+                    ? 'border-[#FFB7B2] bg-[#FFF0EE]/60 text-[#292524] font-medium'
+                    : 'border-[#EAE7E1] bg-[#FDFCF8] hover:bg-[#E8EFE8]/40 text-[#78716C]'
                 }`}
               >
                 <span className="flex items-center gap-2.5">
                   <span
                     className={`w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-semibold shrink-0 ${
                       idx < activeIdx
-                        ? 'bg-emerald-100 text-emerald-700'
+                        ? 'bg-[#E8EFE8] text-[#2D5A39]'
                         : idx === activeIdx
-                        ? 'bg-indigo-600 text-white'
-                        : 'bg-slate-200 text-slate-600'
+                        ? 'bg-[#FFB7B2] text-[#292524]'
+                        : 'bg-[#F3F0EA] text-[#78716C]'
                     }`}
                   >
                     {idx < activeIdx ? <CheckCircle2 className="w-3.5 h-3.5" /> : s.step}
                   </span>
                   {s.title}
                 </span>
-                <span className="text-[11px] text-slate-400">{s.route}</span>
+                <span className="text-[11px] text-[#78716C]">{s.route}</span>
               </button>
             ))}
           </div>
         </div>
 
-        <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+        <div className="px-6 py-4 bg-[#FDFCF8] border-t border-[#EAE7E1] flex items-center justify-between">
           <button
             onClick={() => setActiveIdx((i) => Math.max(0, i - 1))}
             disabled={activeIdx === 0}
-            className="px-3.5 py-2 text-xs font-medium text-slate-600 hover:text-slate-900 disabled:opacity-40"
+            className="px-4 py-2 text-xs font-medium text-[#78716C] hover:text-[#292524] disabled:opacity-40"
           >
             Previous
           </button>
@@ -249,14 +251,14 @@ export default function NimbusDemoWalkthrough() {
             {activeIdx < DEMO_STEPS.length - 1 && (
               <button
                 onClick={() => setActiveIdx((i) => Math.min(DEMO_STEPS.length - 1, i + 1))}
-                className="px-3.5 py-2 text-xs font-medium rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+                className="px-4 py-2 text-xs font-medium rounded-full border border-[#EAE7E1] bg-white text-[#292524] hover:bg-[#F6F4EF]"
               >
                 Next Step
               </button>
             )}
             <button
               onClick={handleGo}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 shadow-xs"
+              className="inline-flex items-center gap-1.5 px-5 py-2 text-xs font-semibold rounded-full bg-[#FFB7B2] text-[#292524] hover:bg-[#FFA49E] transition-colors"
             >
               {current.cta}
               <ArrowRight className="w-3.5 h-3.5" />

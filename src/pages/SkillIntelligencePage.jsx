@@ -13,7 +13,7 @@ import { useHCX } from '../context/HCXContext';
 import { EVIDENCE_TYPES, PROFICIENCY_LEVELS } from '../data/skillTaxonomy';
 import { extractSkills } from '../engines/skillExtraction';
 import { normalizeSkillName } from '../engines/skillNormalization';
-import { Badge, Card, PageHeader, ProficiencyBadge } from '../components/ui/DesignSystem';
+import { Badge, Card, PageHeader } from '../components/ui/DesignSystem';
 
 const SAMPLE_SNIPPETS = [
   {
@@ -38,22 +38,19 @@ export default function SkillIntelligencePage() {
 
   const [activeTab, setActiveTab] = useState('extraction');
 
-  // Extraction Workbench state
   const [inputText, setInputText] = useState(SAMPLE_SNIPPETS[0].text);
   const [sourceType, setSourceType] = useState('Work summary');
   const [targetEmployeeId, setTargetEmployeeId] = useState(employees[0]?.id || 'EMP-001');
   const [extracted, setExtracted] = useState([]);
   const [engineUsed, setEngineUsed] = useState('');
   const [committedMsg, setCommittedMsg] = useState('');
+  const [commitError, setCommitError] = useState('');
 
-  // Normalization tester state
   const [rawTest, setRawTest] = useState('Postgre SQL');
   const [aliasTarget, setAliasTarget] = useState(taxonomy[0]?.name || 'React');
   const [newAliasInput, setNewAliasInput] = useState('');
 
   const normResult = normalizeSkillName(rawTest, taxonomy);
-
-  const [commitError, setCommitError] = useState('');
 
   const handleExtract = async () => {
     setCommittedMsg('');
@@ -103,15 +100,19 @@ export default function SkillIntelligencePage() {
     setNewAliasInput('');
   };
 
+  const inputCls =
+    'w-full px-3.5 py-2 text-xs bg-[#FDFCF8] text-[#292524] placeholder:text-[#78716C]/70 border border-[#EAE7E1] rounded-2xl focus:outline-none focus:bg-white focus:border-[#B9CEBA]';
+
   return (
     <div className="space-y-6">
       <PageHeader
+        kicker="extraction, taxonomy & validation"
         title="Skill Intelligence & Validation"
         subtitle="Extract skills from unstructured work summaries, normalize synonyms against the canonical taxonomy, and inspect Match Quality benchmarks."
       />
 
       {/* Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+      <div className="flex flex-wrap gap-2 border-b border-[#EAE7E1] pb-3.5">
         {[
           { id: 'extraction', label: 'Skill Extraction Workbench', icon: BrainCircuit },
           { id: 'normalization', label: 'Normalization & Taxonomy', icon: Tag },
@@ -123,10 +124,10 @@ export default function SkillIntelligencePage() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-colors ${
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-colors ${
                 active
-                  ? 'bg-indigo-600 text-white'
-                  : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
+                  ? 'bg-[#E8EFE8] text-[#292524] border border-[#D0DFD1]'
+                  : 'bg-white border border-[#EAE7E1] text-[#78716C] hover:text-[#292524] hover:bg-[#F7F5EF]'
               }`}
             >
               <Icon className="w-4 h-4" />
@@ -142,10 +143,10 @@ export default function SkillIntelligencePage() {
           <Card>
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
               <div>
-                <h2 className="text-sm font-semibold text-slate-900">
+                <h2 className="text-base font-semibold text-[#292524]">
                   Evidence-Grounded Skill Extraction
                 </h2>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[#78716C]">
                   Extracts only explicitly supported skills, preserves original phrases, and never fabricates proficiency levels.
                 </p>
               </div>
@@ -157,8 +158,9 @@ export default function SkillIntelligencePage() {
                       setInputText(s.text);
                       setSourceType(s.source);
                       setCommittedMsg('');
+                      setCommitError('');
                     }}
-                    className="px-2.5 py-1.5 text-[11px] font-medium rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-200 text-slate-700"
+                    className="px-3 py-1.5 text-[11px] font-medium rounded-full border border-[#EAE7E1] bg-[#FDFCF8] hover:bg-[#EFEDF4] text-[#292524] transition-colors"
                   >
                     {s.label}
                   </button>
@@ -168,13 +170,13 @@ export default function SkillIntelligencePage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-3">
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">
+                <label className="block text-xs font-medium text-[#292524] mb-1">
                   Target Employee Profile
                 </label>
                 <select
                   value={targetEmployeeId}
                   onChange={(e) => setTargetEmployeeId(e.target.value)}
-                  className="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg"
+                  className={inputCls}
                 >
                   {employees.map((e) => (
                     <option key={e.id} value={e.id}>
@@ -184,13 +186,13 @@ export default function SkillIntelligencePage() {
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">
+                <label className="block text-xs font-medium text-[#292524] mb-1">
                   Evidence Source Type
                 </label>
                 <select
                   value={sourceType}
                   onChange={(e) => setSourceType(e.target.value)}
-                  className="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg"
+                  className={inputCls}
                 >
                   {EVIDENCE_TYPES.map((t) => (
                     <option key={t} value={t}>
@@ -206,50 +208,50 @@ export default function SkillIntelligencePage() {
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
               placeholder="Paste CV text, project descriptions, work summaries, or certificates..."
-              className="w-full p-3.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-indigo-400"
+              className="w-full p-4 text-sm bg-[#FDFCF8] text-[#292524] placeholder:text-[#78716C]/70 border border-[#EAE7E1] rounded-[20px] focus:outline-none focus:bg-white focus:border-[#B9CEBA]"
             />
 
-            <div className="mt-3 flex items-center justify-between">
-              <span className="text-[11px] text-slate-500">
+            <div className="mt-3 flex items-center justify-between flex-wrap gap-2">
+              <span className="text-[11px] text-[#78716C]">
                 Runs server-side Gemini proxy when configured, or deterministic taxonomy extraction locally.
               </span>
               <button
                 onClick={handleExtract}
                 disabled={!inputText.trim()}
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-5 py-2 text-xs font-semibold rounded-full bg-[#FFB7B2] text-[#292524] hover:bg-[#FFA49E] disabled:opacity-50 transition-colors"
               >
                 <Sparkles className="w-3.5 h-3.5" />
-                Extract & Normalize Skills
+                Extract &amp; Normalize Skills
               </button>
             </div>
 
             {committedMsg && (
-              <div className="mt-4 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+              <div className="mt-4 p-3.5 rounded-2xl bg-[#E8EFE8] border border-[#C5DBC7] text-xs text-[#2D5A39] flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 shrink-0" />
                 {committedMsg}
               </div>
             )}
 
             {extracted.length > 0 && (
-              <div className="mt-6 pt-5 border-t border-slate-200 space-y-4">
-                <div className="flex items-center justify-between">
+              <div className="mt-6 pt-5 border-t border-[#EAE7E1] space-y-4">
+                <div className="flex items-center justify-between flex-wrap gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="text-sm font-semibold text-slate-900">
+                    <span className="text-sm font-semibold text-[#292524]">
                       Review Extracted Skills ({extracted.length})
                     </span>
                     <Badge variant="indigo">{engineUsed}</Badge>
                   </div>
                   <button
                     onClick={handleCommitSkills}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg bg-emerald-600 text-white hover:bg-emerald-700"
+                    className="inline-flex items-center gap-1.5 px-5 py-2 text-xs font-semibold rounded-full bg-[#FFB7B2] text-[#292524] hover:bg-[#FFA49E]"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" />
-                    Approve & Add Selected to Profile
+                    Approve &amp; Add Selected to Profile
                   </button>
                 </div>
 
                 {commitError && (
-                  <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800">
+                  <div className="p-3.5 rounded-2xl bg-[#FDECEA] border border-[#F6C8C4] text-xs text-[#963A35]">
                     {commitError}
                   </div>
                 )}
@@ -258,10 +260,10 @@ export default function SkillIntelligencePage() {
                   {extracted.map((item) => (
                     <div
                       key={item.id}
-                      className={`p-3.5 rounded-xl border ${
+                      className={`p-4 rounded-[20px] border transition-opacity ${
                         item.approved
-                          ? 'border-indigo-200 bg-indigo-50/30'
-                          : 'border-slate-200 bg-slate-50 opacity-60'
+                          ? 'border-[#DCD7EA] bg-[#EFEDF4]/55'
+                          : 'border-[#EAE7E1] bg-[#FDFCF8] opacity-60'
                       }`}
                     >
                       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
@@ -272,14 +274,14 @@ export default function SkillIntelligencePage() {
                             onChange={(e) =>
                               updateExtractedItem(item.id, { approved: e.target.checked })
                             }
-                            className="mt-1 rounded border-slate-300 text-indigo-600"
+                            className="mt-1 accent-[#6B8F71]"
                           />
                           <div>
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="text-sm font-semibold text-slate-900">
+                              <span className="text-sm font-semibold text-[#292524]">
                                 {item.normalizedSkill}
                               </span>
-                              <span className="text-[11px] text-slate-500">
+                              <span className="text-[11px] text-[#78716C]">
                                 (matched from &ldquo;{item.rawSkill}&rdquo;)
                               </span>
                               <Badge variant="blue">
@@ -287,14 +289,14 @@ export default function SkillIntelligencePage() {
                               </Badge>
                               <Badge variant="neutral">{item.evidenceSource}</Badge>
                             </div>
-                            <p className="text-xs text-slate-600 mt-1">
+                            <p className="text-xs text-[#78716C] mt-1">
                               Original phrase: <span className="italic">&ldquo;{item.originalPhrase}&rdquo;</span>
                             </p>
                           </div>
                         </div>
 
                         <div className="flex items-center gap-2 shrink-0">
-                          <span className="text-[11px] text-slate-500">Proficiency:</span>
+                          <span className="text-[11px] text-[#78716C]">Proficiency:</span>
                           <select
                             value={item.estimatedProficiency || ''}
                             onChange={(e) =>
@@ -302,8 +304,10 @@ export default function SkillIntelligencePage() {
                                 estimatedProficiency: e.target.value || null,
                               })
                             }
-                            className={`px-2.5 py-1.5 text-xs bg-white border rounded-lg ${
-                              !item.estimatedProficiency ? 'border-amber-400 text-amber-900' : 'border-slate-300'
+                            className={`px-3 py-1.5 text-xs bg-white border rounded-full ${
+                              !item.estimatedProficiency
+                                ? 'border-[#EFE0C5] text-[#85581C]'
+                                : 'border-[#EAE7E1] text-[#292524]'
                             }`}
                           >
                             <option value="">Select proficiency...</option>
@@ -331,18 +335,18 @@ export default function SkillIntelligencePage() {
       {activeTab === 'normalization' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <Card className="space-y-4">
-            <h2 className="text-sm font-semibold text-slate-900">Live Normalization Tester</h2>
-            <p className="text-xs text-slate-500">
+            <h2 className="text-base font-semibold text-[#292524]">Live Normalization Tester</h2>
+            <p className="text-xs text-[#78716C]">
               Test how raw CV strings map to canonical skills without creating duplicates.
             </p>
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">Raw Skill String</label>
+              <label className="block text-xs font-medium text-[#292524] mb-1">Raw Skill String</label>
               <input
                 type="text"
                 value={rawTest}
                 onChange={(e) => setRawTest(e.target.value)}
                 placeholder="e.g. React.js, Python Programming, Postgre SQL"
-                className="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-300 rounded-lg"
+                className={inputCls}
               />
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -351,7 +355,7 @@ export default function SkillIntelligencePage() {
                   <button
                     key={sample}
                     onClick={() => setRawTest(sample)}
-                    className="px-2 py-1 text-[11px] rounded bg-slate-100 hover:bg-indigo-50 text-slate-700"
+                    className="px-2.5 py-1 text-[11px] rounded-full bg-[#F6F4EF] hover:bg-[#E8EFE8] text-[#292524] border border-[#EAE7E1] transition-colors"
                   >
                     {sample}
                   </button>
@@ -359,29 +363,29 @@ export default function SkillIntelligencePage() {
               )}
             </div>
 
-            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs">
+            <div className="p-4 rounded-[20px] bg-[#E8EFE8]/55 border border-[#D0DFD1] space-y-1.5 text-xs">
               <div className="flex items-center justify-between">
-                <span className="text-slate-500">Canonical Skill:</span>
-                <span className="font-bold text-indigo-700">{normResult.canonical || '—'}</span>
+                <span className="text-[#78716C]">Canonical Skill:</span>
+                <span className="font-bold text-[#2D5A39]">{normResult.canonical || '—'}</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-slate-500">Taxonomy Match:</span>
+                <span className="text-[#78716C]">Taxonomy Match:</span>
                 <Badge variant={normResult.matched ? 'emerald' : 'amber'}>
                   {normResult.matched ? 'Exact / Synonym Match' : 'Unmapped Custom'}
                 </Badge>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-slate-500">Category:</span>
-                <span className="text-slate-700">{normResult.category}</span>
+                <span className="text-[#78716C]">Category:</span>
+                <span className="text-[#292524]">{normResult.category}</span>
               </div>
             </div>
 
-            <form onSubmit={handleAddAlias} className="pt-3 border-t border-slate-200 space-y-2.5">
-              <h3 className="text-xs font-semibold text-slate-900">Register New Synonym</h3>
+            <form onSubmit={handleAddAlias} className="pt-3 border-t border-[#EAE7E1] space-y-2.5">
+              <h3 className="text-xs font-semibold text-[#292524]">Register New Synonym</h3>
               <select
                 value={aliasTarget}
                 onChange={(e) => setAliasTarget(e.target.value)}
-                className="w-full px-2.5 py-2 text-xs bg-white border border-slate-300 rounded-lg"
+                className={inputCls}
               >
                 {taxonomy.map((t) => (
                   <option key={t.name} value={t.name}>
@@ -395,11 +399,11 @@ export default function SkillIntelligencePage() {
                   value={newAliasInput}
                   onChange={(e) => setNewAliasInput(e.target.value)}
                   placeholder="New alias (e.g. pgvector)"
-                  className="flex-1 px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-lg"
+                  className={`flex-1 ${inputCls}`}
                 />
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 text-white hover:bg-indigo-700"
+                  className="inline-flex items-center gap-1 px-4 py-1.5 text-xs font-semibold rounded-full bg-[#FFB7B2] text-[#292524] hover:bg-[#FFA49E]"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   Add
@@ -409,21 +413,26 @@ export default function SkillIntelligencePage() {
           </Card>
 
           <Card className="lg:col-span-2">
-            <h2 className="text-sm font-semibold text-slate-900 mb-3">
+            <h2 className="text-base font-semibold text-[#292524] mb-3">
               Canonical Skill Taxonomy ({taxonomy.length} Skills)
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[540px] overflow-y-auto pr-1">
-              {taxonomy.map((t) => (
-                <div key={t.name} className="p-3 rounded-xl border border-slate-200/80 bg-slate-50/40">
+              {taxonomy.map((t, idx) => (
+                <div
+                  key={t.name}
+                  className={`p-3.5 rounded-[20px] border border-[#EAE7E1] ${
+                    idx % 2 === 0 ? 'bg-[#FDFCF8]' : 'bg-[#EFEDF4]/35'
+                  }`}
+                >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-slate-900">{t.name}</span>
-                    <Badge variant="neutral">{t.category}</Badge>
+                    <span className="text-xs font-semibold text-[#292524]">{t.name}</span>
+                    <Badge variant={idx % 2 === 0 ? 'blue' : 'indigo'}>{t.category}</Badge>
                   </div>
-                  <div className="text-[11px] text-slate-500 mt-1.5">
-                    <span className="font-medium text-slate-600">Synonyms:</span>{' '}
+                  <div className="text-[11px] text-[#78716C] mt-1.5">
+                    <span className="font-medium text-[#292524]">Synonyms:</span>{' '}
                     {(t.synonyms || []).slice(0, 5).join(', ')}
                   </div>
-                  <div className="text-[11px] text-indigo-700 mt-1">
+                  <div className="text-[11px] text-[#35523C] mt-1">
                     <span className="font-medium">Adjacent:</span> {(t.adjacent || []).join(', ')}
                   </div>
                 </div>
@@ -437,42 +446,42 @@ export default function SkillIntelligencePage() {
       {activeTab === 'metrics' && (
         <div className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <Card>
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                <Target className="w-4 h-4 text-indigo-600" />
+            <Card className="bg-linear-to-br from-[#EFEDF4] to-white">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#78716C]">
+                <Target className="w-4 h-4 text-[#5B4F82]" />
                 Internal Fill Rate
               </div>
-              <div className="text-3xl font-bold text-slate-900 mt-2 tabular-nums">
+              <div className="text-3xl font-semibold text-[#292524] mt-2 tabular-nums">
                 {successMetrics.internalFillRate}%
               </div>
-              <p className="text-xs text-slate-500 mt-1.5">
+              <p className="text-xs text-[#78716C] mt-1.5">
                 {successMetrics.internallyFillableRoles} fillable roles / {successMetrics.totalRoles} total project roles across Nimbus Retail.
               </p>
             </Card>
 
-            <Card>
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                <Sparkles className="w-4 h-4 text-amber-500" />
+            <Card className="bg-linear-to-br from-[#FFF1EE] to-white">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#78716C]">
+                <Sparkles className="w-4 h-4 text-[#96423D]" />
                 Hidden Talent Rate
               </div>
-              <div className="text-3xl font-bold text-slate-900 mt-2 tabular-nums">
+              <div className="text-3xl font-semibold text-[#292524] mt-2 tabular-nums">
                 {successMetrics.hiddenTalentRate}%
               </div>
-              <p className="text-xs text-slate-500 mt-1.5">
+              <p className="text-xs text-[#78716C] mt-1.5">
                 {successMetrics.hiddenTalentRecommended} non-obvious title candidates out of{' '}
                 {successMetrics.totalRecommendedCandidates} top eligible recommendations.
               </p>
             </Card>
 
-            <Card>
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                <ShieldCheck className="w-4 h-4 text-emerald-600" />
+            <Card className="bg-linear-to-br from-[#E8EFE8] to-white">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#78716C]">
+                <ShieldCheck className="w-4 h-4 text-[#2D5A39]" />
                 Top-3 Hit Rate (Synthetic Benchmark)
               </div>
-              <div className="text-3xl font-bold text-slate-900 mt-2 tabular-nums">
+              <div className="text-3xl font-semibold text-[#2D5A39] mt-2 tabular-nums">
                 {successMetrics.matchQuality}%
               </div>
-              <p className="text-xs text-slate-500 mt-1.5">
+              <p className="text-xs text-[#78716C] mt-1.5">
                 {successMetrics.top3HitCount} / {successMetrics.totalTestCases} test cases passed. Disclosed synthetic validation set (not independent field validation).
               </p>
             </Card>
@@ -481,10 +490,10 @@ export default function SkillIntelligencePage() {
           <Card>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
               <div>
-                <h2 className="text-sm font-semibold text-slate-900">
+                <h2 className="text-base font-semibold text-[#292524]">
                   Deterministic Validation Dataset — Top-3 Evaluation ({successMetrics.totalTestCases} Test Cases)
                 </h2>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[#78716C]">
                   Compares live engine top-3 eligible recommendations against expected benchmark rankings and mandatory availability gates.
                 </p>
               </div>
@@ -493,29 +502,29 @@ export default function SkillIntelligencePage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                    <th className="py-2.5 pr-3">Case</th>
-                    <th className="py-2.5 px-3">Role &amp; Check</th>
-                    <th className="py-2.5 px-3">Expected Top Candidates</th>
-                    <th className="py-2.5 px-3">Actual Top-3 Recommendations</th>
-                    <th className="py-2.5 pl-3 text-right">Status</th>
+                  <tr className="border-b border-[#EAE7E1] text-[11px] font-semibold uppercase tracking-wider text-[#78716C]">
+                    <th className="py-3 pr-3">Case</th>
+                    <th className="py-3 px-3">Role &amp; Check</th>
+                    <th className="py-3 px-3">Expected Top Candidates</th>
+                    <th className="py-3 px-3">Actual Top-3 Recommendations</th>
+                    <th className="py-3 pl-3 text-right">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-[#EAE7E1]">
                   {successMetrics.validationResults.map((v) => (
-                    <tr key={v.id} className="hover:bg-slate-50/70">
-                      <td className="py-3 pr-3 font-mono text-slate-500">{v.id}</td>
-                      <td className="py-3 px-3">
-                        <div className="font-semibold text-slate-900">{v.roleTitle}</div>
-                        <div className="text-[11px] text-slate-500 mt-0.5">{v.notes}</div>
+                    <tr key={v.id} className="hover:bg-[#FDFCF8] transition-colors">
+                      <td className="py-3.5 pr-3 font-mono text-[#78716C]">{v.id}</td>
+                      <td className="py-3.5 px-3">
+                        <div className="font-semibold text-[#292524]">{v.roleTitle}</div>
+                        <div className="text-[11px] text-[#78716C] mt-0.5">{v.notes}</div>
                       </td>
-                      <td className="py-3 px-3 font-medium text-slate-800">
+                      <td className="py-3.5 px-3 font-medium text-[#292524]">
                         {(v.expectedNames || v.expectedTopIds).join(', ')}
                       </td>
-                      <td className="py-3 px-3 font-medium text-indigo-700">
+                      <td className="py-3.5 px-3 font-medium text-[#4E4570]">
                         {(v.actualTop3 || []).join(' • ') || 'None'}
                       </td>
-                      <td className="py-3 pl-3 text-right">
+                      <td className="py-3.5 pl-3 text-right">
                         <Badge variant={v.passed ? 'emerald' : 'rose'}>
                           {v.passed ? 'TOP-3 HIT' : 'MISS'}
                         </Badge>

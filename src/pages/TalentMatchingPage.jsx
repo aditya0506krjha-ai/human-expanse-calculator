@@ -65,7 +65,6 @@ export default function TalentMatchingPage() {
       .slice(0, 12);
   }, [rankedCandidates, showFailedConstraints, hiddenOnly]);
 
-  // Step 8 Final Staffing Outcome for selected project (calculated directly from matching + recommendations)
   const projectOutcome = useMemo(() => {
     if (!selectedProject) return null;
     const projRecs = recommendations.filter((r) => r.projectId === selectedProject.id);
@@ -99,8 +98,8 @@ export default function TalentMatchingPage() {
 
     const initialPlan = selectedProject.initialExternalPlan || 2;
     const contractorsAvoided = Math.min(initialPlan, fillableInternally);
-    const weeksSaved = contractorsAvoided * 6; // illustrative 6 weeks saved per internal placement vs external search
-    const costAvoided = contractorsAvoided * 18000; // illustrative $18k hiring/contractor fee avoided per role
+    const weeksSaved = contractorsAvoided * 6;
+    const costAvoided = contractorsAvoided * 18000;
 
     return {
       totalRoles,
@@ -114,7 +113,7 @@ export default function TalentMatchingPage() {
       weeksSaved,
       costAvoided,
     };
-  }, [selectedProject, employees, scoringWeights, recommendations]);
+  }, [selectedProject, employees, scoringWeights, taxonomy, recommendations]);
 
   const weightTotal =
     scoringWeights.proficiency +
@@ -125,6 +124,7 @@ export default function TalentMatchingPage() {
   return (
     <div className="space-y-6">
       <PageHeader
+        kicker="evidence-weighted candidate ranking"
         title="Explainable Talent Matching Engine"
         subtitle="Searches all 60 employee profiles with separated hard constraint gates, evidence-weighted scoring, and mandatory human approval."
         actions={
@@ -132,7 +132,7 @@ export default function TalentMatchingPage() {
             <select
               value={selectedProject?.id || ''}
               onChange={(e) => setSelectedProjectId(e.target.value)}
-              className="px-3 py-2 text-xs font-medium bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-500"
+              className="px-3.5 py-2 text-xs font-medium bg-white text-[#292524] border border-[#EAE7E1] rounded-full focus:outline-none focus:border-[#B9CEBA]"
             >
               {projects.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -142,9 +142,9 @@ export default function TalentMatchingPage() {
             </select>
             <button
               onClick={() => setShowWeights((s) => !s)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-full border border-[#EAE7E1] bg-white text-[#292524] hover:bg-[#EFEDF4] transition-colors"
             >
-              <SlidersHorizontal className="w-3.5 h-3.5" />
+              <SlidersHorizontal className="w-3.5 h-3.5 text-[#5B4F82]" />
               Scoring Weights
             </button>
           </div>
@@ -153,19 +153,19 @@ export default function TalentMatchingPage() {
 
       {/* Configurable Weights Drawer */}
       {showWeights && (
-        <Card className="border-indigo-200 bg-indigo-50/30">
+        <Card className="bg-[#EFEDF4]/65 border-[#DCD7EA]">
           <div className="flex items-center justify-between mb-3">
             <div>
-              <h3 className="text-sm font-semibold text-slate-900">
+              <h3 className="text-sm font-semibold text-[#292524]">
                 Configurable Scoring Weights (Normalized Total: {weightTotal}%)
               </h3>
-              <p className="text-xs text-slate-500">
-                Note: Hard constraints (minimum skill proficiency & availability) are always enforced separately.
+              <p className="text-xs text-[#78716C]">
+                Note: Hard constraints (minimum skill proficiency &amp; availability) are always enforced separately.
               </p>
             </div>
             <button
               onClick={() => setScoringWeights(DEFAULT_SCORING_WEIGHTS)}
-              className="text-xs font-medium text-indigo-600 hover:underline"
+              className="text-xs font-medium text-[#5B4F82] hover:underline"
             >
               Reset Default (35/30/20/15)
             </button>
@@ -177,10 +177,10 @@ export default function TalentMatchingPage() {
               { key: 'availability', label: 'Availability' },
               { key: 'experience', label: 'Project Experience' },
             ].map((w) => (
-              <div key={w.key} className="bg-white p-3 rounded-lg border border-slate-200">
-                <div className="flex justify-between text-xs font-medium text-slate-700 mb-1.5">
+              <div key={w.key} className="bg-white p-3.5 rounded-2xl border border-[#EAE7E1]">
+                <div className="flex justify-between text-xs font-medium text-[#292524] mb-1.5">
                   <span>{w.label}</span>
-                  <span className="tabular-nums text-indigo-600">{scoringWeights[w.key]}%</span>
+                  <span className="tabular-nums text-[#5B4F82]">{scoringWeights[w.key]}%</span>
                 </div>
                 <input
                   type="range"
@@ -191,7 +191,7 @@ export default function TalentMatchingPage() {
                   onChange={(e) =>
                     setScoringWeights((prev) => ({ ...prev, [w.key]: Number(e.target.value) }))
                   }
-                  className="w-full accent-indigo-600"
+                  className="w-full accent-[#8E84B8]"
                 />
               </div>
             ))}
@@ -201,48 +201,48 @@ export default function TalentMatchingPage() {
 
       {/* Step 8 Project Staffing Outcome Summary */}
       {projectOutcome && (
-        <Card className="bg-linear-to-r from-slate-900 to-indigo-950 text-white border-slate-800">
+        <Card className="bg-linear-to-r from-[#E8EFE8]/85 via-[#EFEDF4]/75 to-[#FFF0EE]/70 border-[#EAE7E1]">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div>
-              <div className="flex items-center gap-2 text-xs font-semibold text-indigo-300 uppercase tracking-wider">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#35523C] uppercase tracking-wider">
                 <TrendingUp className="w-4 h-4" />
                 Live Staffing Outcome • {selectedProject.name}
               </div>
-              <p className="text-xs text-slate-300 mt-1">
-                Initial plan assumed <strong>{projectOutcome.initialPlan} external contractor(s)</strong>.
+              <p className="text-xs text-[#78716C] mt-1">
+                Initial plan assumed <strong className="text-[#292524]">{projectOutcome.initialPlan} external contractor(s)</strong>.
                 HCX evaluates all 60 Nimbus Retail employees to calculate internal fulfillment.
               </p>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-center">
-              <div className="bg-white/10 rounded-lg px-3 py-2">
-                <div className="text-lg font-bold text-emerald-300 tabular-nums">
+              <div className="bg-white/90 border border-[#EAE7E1] rounded-2xl px-3 py-2.5">
+                <div className="text-lg font-semibold text-[#2D5A39] tabular-nums">
                   {projectOutcome.fillableInternally}/{projectOutcome.totalRoles}
                 </div>
-                <div className="text-[10px] text-slate-300">Roles Fillable Internally</div>
+                <div className="text-[10px] text-[#78716C]">Roles Fillable Internally</div>
               </div>
-              <div className="bg-white/10 rounded-lg px-3 py-2">
-                <div className="text-lg font-bold text-amber-300 tabular-nums">
+              <div className="bg-white/90 border border-[#FFB7B2] rounded-2xl px-3 py-2.5">
+                <div className="text-lg font-semibold text-[#8F3E39] tabular-nums">
                   {projectOutcome.hiddenDiscoveries}
                 </div>
-                <div className="text-[10px] text-slate-300">Hidden Talent Roles</div>
+                <div className="text-[10px] text-[#78716C]">Hidden Talent Roles</div>
               </div>
-              <div className="bg-white/10 rounded-lg px-3 py-2">
-                <div className="text-lg font-bold text-white tabular-nums">
+              <div className="bg-white/90 border border-[#EAE7E1] rounded-2xl px-3 py-2.5">
+                <div className="text-lg font-semibold text-[#292524] tabular-nums">
                   {projectOutcome.externalHires}
                 </div>
-                <div className="text-[10px] text-slate-300">External Hires Needed</div>
+                <div className="text-[10px] text-[#78716C]">External Hires Needed</div>
               </div>
-              <div className="bg-white/10 rounded-lg px-3 py-2">
-                <div className="text-lg font-bold text-blue-300 tabular-nums">
+              <div className="bg-white/90 border border-[#EAE7E1] rounded-2xl px-3 py-2.5">
+                <div className="text-lg font-semibold text-[#4E4570] tabular-nums">
                   ~{projectOutcome.weeksSaved} wks
                 </div>
-                <div className="text-[10px] text-slate-300">Time Saved (Illustrative)</div>
+                <div className="text-[10px] text-[#78716C]">Time Saved (Illustrative)</div>
               </div>
-              <div className="bg-white/10 rounded-lg px-3 py-2">
-                <div className="text-lg font-bold text-emerald-300 tabular-nums">
+              <div className="bg-white/90 border border-[#D0DFD1] rounded-2xl px-3 py-2.5">
+                <div className="text-lg font-semibold text-[#2D5A39] tabular-nums">
                   ${(projectOutcome.costAvoided / 1000).toFixed(0)}k
                 </div>
-                <div className="text-[10px] text-slate-300">Hiring Cost Avoided*</div>
+                <div className="text-[10px] text-[#78716C]">Hiring Cost Avoided*</div>
               </div>
             </div>
           </div>
@@ -261,25 +261,21 @@ export default function TalentMatchingPage() {
               <button
                 key={role.id}
                 onClick={() => setSelectedRoleId(role.id)}
-                className={`px-4 py-2.5 rounded-xl border text-left transition-all ${
+                className={`px-4 py-2.5 rounded-2xl border text-left transition-all ${
                   isActive
-                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
-                    : 'bg-white text-slate-700 border-slate-200 hover:border-indigo-300'
+                    ? 'bg-[#E8EFE8] text-[#292524] border-[#B9CEBA] shadow-2xs'
+                    : 'bg-white text-[#78716C] border-[#EAE7E1] hover:border-[#C9C2DF] hover:text-[#292524]'
                 }`}
               >
                 <div className="text-xs font-semibold flex items-center gap-2">
                   {role.title}
                   {approvedCount > 0 && (
-                    <span
-                      className={`px-1.5 py-0.2 rounded text-[10px] ${
-                        isActive ? 'bg-emerald-400/20 text-emerald-100' : 'bg-emerald-100 text-emerald-700'
-                      }`}
-                    >
+                    <span className="px-2 py-0.5 rounded-full text-[10px] bg-white border border-[#C5DBC7] text-[#2D5A39]">
                       {approvedCount} Approved
                     </span>
                   )}
                 </div>
-                <div className={`text-[11px] mt-0.5 ${isActive ? 'text-indigo-100' : 'text-slate-500'}`}>
+                <div className="text-[11px] mt-0.5 text-[#78716C]">
                   {eligibleCount} eligible internal match(es)
                 </div>
               </button>
@@ -293,8 +289,8 @@ export default function TalentMatchingPage() {
         <Card padding="p-4">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-semibold text-slate-900 mr-1">
-                Mandatory & Preferred Criteria:
+              <span className="text-xs font-semibold text-[#292524] mr-1">
+                Mandatory &amp; Preferred Criteria:
               </span>
               {activeRole.requiredSkills.map((sk) => (
                 <Badge key={sk.name} variant={sk.required ? 'indigo' : 'neutral'}>
@@ -304,12 +300,13 @@ export default function TalentMatchingPage() {
               <Badge variant="blue">Min Availability: {activeRole.minAvailability}%</Badge>
             </div>
 
-            <div className="flex items-center gap-4 text-xs text-slate-700 shrink-0">
+            <div className="flex items-center gap-4 text-xs text-[#292524] shrink-0">
               <label className="flex items-center gap-1.5 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={hiddenOnly}
                   onChange={(e) => setHiddenOnly(e.target.checked)}
+                  className="accent-[#F29C96]"
                 />
                 Hidden talent only
               </label>
@@ -318,6 +315,7 @@ export default function TalentMatchingPage() {
                   type="checkbox"
                   checked={showFailedConstraints}
                   onChange={(e) => setShowFailedConstraints(e.target.checked)}
+                  className="accent-[#6B8F71]"
                 />
                 Show constraint-failed
               </label>
@@ -335,20 +333,20 @@ export default function TalentMatchingPage() {
               key={cand.employee.id}
               className={`transition-all ${
                 !cand.passesHardConstraints
-                  ? 'border-rose-200/80 bg-rose-50/20'
+                  ? 'border-[#F6C8C4] bg-[#FCF8F7]'
                   : cand.isHiddenTalent
-                  ? 'border-amber-300/80 bg-amber-50/10'
+                  ? 'border-[#FFB7B2] bg-linear-to-r from-[#FFF7F6] to-white'
                   : ''
               }`}
             >
-              <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+              <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-5">
                 {/* Left: Candidate Identity & Badges */}
-                <div className="space-y-2 flex-1">
+                <div className="space-y-3 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-mono text-slate-400">#{index + 1}</span>
+                    <span className="text-xs font-mono text-[#78716C]">#{index + 1}</span>
                     <button
                       onClick={() => navigate(`/employees/${cand.employee.id}`)}
-                      className="text-base font-semibold text-slate-900 hover:text-indigo-600 inline-flex items-center gap-1"
+                      className="text-base font-semibold text-[#292524] hover:text-[#35523C] inline-flex items-center gap-1 transition-colors"
                     >
                       {cand.employee.name}
                       <ArrowUpRight className="w-3.5 h-3.5" />
@@ -358,7 +356,7 @@ export default function TalentMatchingPage() {
                     </Badge>
 
                     {cand.isHiddenTalent && (
-                      <Badge variant="amber">
+                      <Badge variant="coral">
                         <Sparkles className="w-3 h-3" />
                         Hidden Talent: Yes
                       </Badge>
@@ -378,8 +376,8 @@ export default function TalentMatchingPage() {
                   </div>
 
                   {!cand.passesHardConstraints && (
-                    <div className="p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800 flex items-start gap-2">
-                      <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-rose-600" />
+                    <div className="p-3 rounded-2xl bg-[#FDECEA] border border-[#F6C8C4] text-xs text-[#963A35] flex items-start gap-2">
+                      <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" />
                       <div>
                         <span className="font-semibold">Hard Constraint Gate Triggered: </span>
                         {cand.failedMandatoryConstraints.join(' • ')}
@@ -388,26 +386,26 @@ export default function TalentMatchingPage() {
                   )}
 
                   {cand.isHiddenTalent && cand.hiddenReason && (
-                    <div className="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900">
-                      <span className="font-semibold">Why Hidden Talent: </span>
+                    <div className="p-3 rounded-2xl bg-[#FFF0EE] border border-[#FFB7B2] text-xs text-[#292524]">
+                      <span className="font-semibold text-[#8F3E39]">Why Hidden Talent: </span>
                       {cand.hiddenReason}
                     </div>
                   )}
 
                   {/* Matching Skills & Evidence */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1">
                     <div>
-                      <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
-                        Matching Skills & Evidence
+                      <div className="text-[11px] font-semibold uppercase tracking-wider text-[#78716C] mb-1.5">
+                        Matching Skills &amp; Evidence
                       </div>
-                      <div className="space-y-1.5">
+                      <div className="space-y-2">
                         {cand.matchedSkills.map((ms) => (
                           <div
                             key={ms.name}
-                            className="p-2 rounded-lg bg-slate-50 border border-slate-200/80 text-xs"
+                            className="p-2.5 rounded-2xl bg-[#FDFCF8] border border-[#EAE7E1] text-xs"
                           >
                             <div className="flex items-center justify-between gap-2">
-                              <span className="font-semibold text-slate-900">{ms.name}</span>
+                              <span className="font-semibold text-[#292524]">{ms.name}</span>
                               <div className="flex items-center gap-1.5">
                                 <ProficiencyBadge level={ms.proficiency} />
                                 <Badge variant={ms.verified ? 'emerald' : 'amber'}>
@@ -415,7 +413,7 @@ export default function TalentMatchingPage() {
                                 </Badge>
                               </div>
                             </div>
-                            <p className="text-[11px] text-slate-600 mt-1 italic">
+                            <p className="text-[11px] text-[#78716C] mt-1 italic">
                               &ldquo;{ms.evidenceText}&rdquo;
                             </p>
                           </div>
@@ -425,10 +423,10 @@ export default function TalentMatchingPage() {
 
                     <div className="space-y-3">
                       <div>
-                        <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+                        <div className="text-[11px] font-semibold uppercase tracking-wider text-[#78716C] mb-1.5">
                           Why Recommended (Traceable Factors)
                         </div>
-                        <ul className="space-y-1 text-xs text-slate-700 list-disc pl-4">
+                        <ul className="space-y-1 text-xs text-[#292524] list-disc pl-4">
                           {cand.reasons.map((r, i) => (
                             <li key={i}>{r}</li>
                           ))}
@@ -437,7 +435,7 @@ export default function TalentMatchingPage() {
 
                       {cand.missingSkills.length > 0 && (
                         <div>
-                          <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">
+                          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#78716C] mb-1">
                             Missing / Adjacent Gaps
                           </div>
                           <div className="flex flex-wrap gap-1.5">
@@ -447,7 +445,7 @@ export default function TalentMatchingPage() {
                               </Badge>
                             ))}
                             {cand.adjacentMatches.map((adj) => (
-                              <Badge key={adj.missingSkill} variant="blue">
+                              <Badge key={adj.missingSkill} variant="indigo">
                                 Adjacent via {adj.viaSkills.join(', ')}
                               </Badge>
                             ))}
@@ -459,35 +457,35 @@ export default function TalentMatchingPage() {
                 </div>
 
                 {/* Right: Match Score Breakdown & Human Approval */}
-                <div className="lg:w-64 shrink-0 bg-slate-50 rounded-xl border border-slate-200 p-4 flex flex-col justify-between gap-4">
+                <div className="lg:w-64 shrink-0 bg-[#FDFCF8] rounded-[22px] border border-[#EAE7E1] p-4 flex flex-col justify-between gap-4">
                   <div>
                     <div className="flex items-baseline justify-between">
-                      <span className="text-xs font-medium text-slate-500">Match Score</span>
+                      <span className="text-xs font-medium text-[#78716C]">Match Score</span>
                       <span
-                        className={`text-2xl font-bold tabular-nums ${
-                          cand.passesHardConstraints ? 'text-indigo-600' : 'text-slate-400'
+                        className={`text-3xl font-semibold tabular-nums tracking-tight ${
+                          cand.passesHardConstraints ? 'text-[#292524]' : 'text-[#78716C]/60'
                         }`}
                       >
                         {cand.matchScore}%
                       </span>
                     </div>
-                    <div className="text-[11px] text-slate-500 mt-0.5 mb-3">
-                      Availability: <strong className="text-slate-800">{cand.employee.availabilityPct}%</strong>
+                    <div className="text-[11px] text-[#78716C] mt-0.5 mb-3">
+                      Availability: <strong className="text-[#292524]">{cand.employee.availabilityPct}%</strong>
                     </div>
 
                     <div className="space-y-2 text-[11px]">
                       {[
-                        { label: 'Proficiency', val: cand.scoreBreakdown.proficiency },
-                        { label: 'Evidence', val: cand.scoreBreakdown.evidence },
-                        { label: 'Availability', val: cand.scoreBreakdown.availability },
-                        { label: 'Experience', val: cand.scoreBreakdown.experience },
+                        { label: 'Proficiency', val: cand.scoreBreakdown.proficiency, color: 'bg-[#6B8F71]' },
+                        { label: 'Evidence', val: cand.scoreBreakdown.evidence, color: 'bg-[#8E84B8]' },
+                        { label: 'Availability', val: cand.scoreBreakdown.availability, color: 'bg-[#F29C96]' },
+                        { label: 'Experience', val: cand.scoreBreakdown.experience, color: 'bg-[#B9CEBA]' },
                       ].map((row) => (
                         <div key={row.label}>
-                          <div className="flex justify-between text-slate-600 mb-0.5">
+                          <div className="flex justify-between text-[#78716C] mb-0.5">
                             <span>{row.label}</span>
-                            <span className="font-medium tabular-nums">{row.val}%</span>
+                            <span className="font-medium text-[#292524] tabular-nums">{row.val}%</span>
                           </div>
-                          <ProgressBar value={row.val} height="h-1.5" />
+                          <ProgressBar value={row.val} height="h-1.5" color={row.color} />
                         </div>
                       ))}
                     </div>
@@ -498,7 +496,7 @@ export default function TalentMatchingPage() {
                       onClick={() =>
                         unapproveCandidateForRole(selectedProject.id, activeRole.id, cand.employee.id)
                       }
-                      className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg bg-emerald-600 text-white hover:bg-emerald-700"
+                      className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-semibold rounded-full bg-[#E8EFE8] text-[#2D5A39] border border-[#C5DBC7] hover:bg-[#DAE6DB] transition-colors"
                     >
                       <UserCheck className="w-3.5 h-3.5" />
                       Approved (Click to Revoke)
@@ -509,7 +507,7 @@ export default function TalentMatchingPage() {
                       onClick={() =>
                         approveCandidateForRole(selectedProject.id, activeRole.id, cand.employee.id)
                       }
-                      className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed"
+                      className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-semibold rounded-full bg-[#FFB7B2] text-[#292524] hover:bg-[#FFA49E] disabled:bg-[#F3F0EA] disabled:text-[#78716C]/50 disabled:cursor-not-allowed transition-colors"
                     >
                       {cand.passesHardConstraints ? (
                         <>

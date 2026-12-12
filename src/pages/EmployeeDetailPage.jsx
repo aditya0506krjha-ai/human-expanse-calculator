@@ -75,7 +75,7 @@ export default function EmployeeDetailPage() {
         action={
           <button
             onClick={() => navigate('/employees')}
-            className="px-4 py-2 text-xs font-semibold rounded-lg bg-indigo-600 text-white"
+            className="px-5 py-2 text-xs font-semibold rounded-full bg-[#FFB7B2] text-[#292524]"
           >
             Back to Directory
           </button>
@@ -110,26 +110,30 @@ export default function EmployeeDetailPage() {
     setAddingSkill(false);
   };
 
+  const inputCls =
+    'w-full px-3.5 py-2 text-xs bg-white text-[#292524] placeholder:text-[#78716C]/70 border border-[#EAE7E1] rounded-2xl focus:outline-none focus:border-[#B9CEBA]';
+
   return (
     <div className="space-y-6">
       <button
         onClick={() => navigate('/employees')}
-        className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-indigo-600"
+        className="inline-flex items-center gap-1.5 text-xs font-medium text-[#78716C] hover:text-[#292524] transition-colors"
       >
         <ArrowLeft className="w-3.5 h-3.5" />
         Back to Employee Directory
       </button>
 
       <PageHeader
+        kicker="verified capability dossier"
         title={employee.name}
         subtitle={`${employee.title} • ${employee.department} • ${employee.id}`}
         actions={
           <>
             <button
               onClick={() => setAddingSkill((v) => !v)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-full border border-[#EAE7E1] bg-white text-[#292524] hover:bg-[#E8EFE8]/60 transition-colors"
             >
-              <Plus className="w-3.5 h-3.5" />
+              <Plus className="w-3.5 h-3.5 text-[#35523C]" />
               Add Verified Skill
             </button>
             <button
@@ -138,7 +142,7 @@ export default function EmployeeDetailPage() {
                 setAllocInput(employee.currentAllocation);
                 setEditingProfile((v) => !v);
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg bg-indigo-600 text-white hover:bg-indigo-700"
+              className="inline-flex items-center gap-1.5 px-5 py-2 text-xs font-semibold rounded-full bg-[#FFB7B2] text-[#292524] hover:bg-[#FFA49E] transition-colors"
             >
               <Edit3 className="w-3.5 h-3.5" />
               Edit Availability / Profile
@@ -148,10 +152,10 @@ export default function EmployeeDetailPage() {
       />
 
       {editingProfile && (
-        <Card className="border-indigo-200 bg-indigo-50/40">
+        <Card className="bg-[#EFEDF4]/55 border-[#DCD7EA]">
           <form onSubmit={handleSaveProfile} className="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">
+              <label className="block text-xs font-medium text-[#292524] mb-1">
                 Availability (%)
               </label>
               <input
@@ -160,24 +164,24 @@ export default function EmployeeDetailPage() {
                 max={100}
                 value={availInput}
                 onChange={(e) => setAvailInput(e.target.value)}
-                className="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg"
+                className={inputCls}
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">
+              <label className="block text-xs font-medium text-[#292524] mb-1">
                 Current Project Allocation
               </label>
               <input
                 type="text"
                 value={allocInput}
                 onChange={(e) => setAllocInput(e.target.value)}
-                className="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg"
+                className={inputCls}
               />
             </div>
             <div className="flex items-center gap-2">
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg bg-indigo-600 text-white hover:bg-indigo-700"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-full bg-[#FFB7B2] text-[#292524] hover:bg-[#FFA49E]"
               >
                 <Check className="w-3.5 h-3.5" />
                 Save Changes
@@ -185,7 +189,7 @@ export default function EmployeeDetailPage() {
               <button
                 type="button"
                 onClick={() => setEditingProfile(false)}
-                className="px-3 py-2 text-xs font-medium text-slate-600 hover:text-slate-900"
+                className="px-3 py-2 text-xs font-medium text-[#78716C] hover:text-[#292524]"
               >
                 Cancel
               </button>
@@ -195,28 +199,28 @@ export default function EmployeeDetailPage() {
       )}
 
       {addingSkill && (
-        <Card className="border-indigo-200 bg-indigo-50/30">
-          <h3 className="text-sm font-semibold text-slate-900 mb-3">
+        <Card className="bg-[#E8EFE8]/55 border-[#D0DFD1]">
+          <h3 className="text-sm font-semibold text-[#292524] mb-3">
             Add Skill with Supporting Evidence (Auto-Normalized)
           </h3>
           <form onSubmit={handleAddSkill} className="grid grid-cols-1 md:grid-cols-4 gap-3">
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">Skill Name</label>
+              <label className="block text-xs font-medium text-[#292524] mb-1">Skill Name</label>
               <input
                 type="text"
                 required
                 placeholder="e.g. ReactJS, Postgre SQL, Forecasting"
                 value={newSkillName}
                 onChange={(e) => setNewSkillName(e.target.value)}
-                className="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg"
+                className={inputCls}
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">Proficiency</label>
+              <label className="block text-xs font-medium text-[#292524] mb-1">Proficiency</label>
               <select
                 value={newSkillProf}
                 onChange={(e) => setNewSkillProf(e.target.value)}
-                className="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg"
+                className={inputCls}
               >
                 {PROFICIENCY_LEVELS.map((l) => (
                   <option key={l} value={l}>
@@ -226,11 +230,11 @@ export default function EmployeeDetailPage() {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">Evidence Source</label>
+              <label className="block text-xs font-medium text-[#292524] mb-1">Evidence Source</label>
               <select
                 value={newSkillEvType}
                 onChange={(e) => setNewSkillEvType(e.target.value)}
-                className="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg"
+                className={inputCls}
               >
                 {EVIDENCE_TYPES.map((t) => (
                   <option key={t} value={t}>
@@ -240,29 +244,29 @@ export default function EmployeeDetailPage() {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">Supporting Evidence</label>
+              <label className="block text-xs font-medium text-[#292524] mb-1">Supporting Evidence</label>
               <input
                 type="text"
                 required
                 placeholder="Describe concrete work or certificate..."
                 value={newSkillEvText}
                 onChange={(e) => setNewSkillEvText(e.target.value)}
-                className="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg"
+                className={inputCls}
               />
             </div>
             <div className="md:col-span-4 flex items-center justify-end gap-2 pt-1">
               <button
                 type="button"
                 onClick={() => setAddingSkill(false)}
-                className="px-3 py-1.5 text-xs text-slate-600"
+                className="px-3 py-1.5 text-xs text-[#78716C] hover:text-[#292524]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="px-4 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 text-white hover:bg-indigo-700"
+                className="px-5 py-2 text-xs font-semibold rounded-full bg-[#FFB7B2] text-[#292524] hover:bg-[#FFA49E]"
               >
-                Save & Normalize Skill
+                Save &amp; Normalize Skill
               </button>
             </div>
           </form>
@@ -271,10 +275,10 @@ export default function EmployeeDetailPage() {
 
       {/* Summary Strip */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <Card>
-          <div className="text-xs text-slate-500">Current Availability</div>
+        <Card className="bg-linear-to-br from-[#E8EFE8]/75 to-white">
+          <div className="text-xs text-[#78716C]">Current Availability</div>
           <div className="flex items-center justify-between mt-1.5 mb-2">
-            <span className="text-xl font-bold text-slate-900 tabular-nums">
+            <span className="text-2xl font-semibold text-[#292524] tabular-nums">
               {employee.availabilityPct}%
             </span>
             <Badge variant={employee.availabilityPct >= 50 ? 'emerald' : 'rose'}>
@@ -284,35 +288,35 @@ export default function EmployeeDetailPage() {
           </div>
           <ProgressBar
             value={employee.availabilityPct}
-            color={employee.availabilityPct >= 50 ? 'bg-emerald-500' : 'bg-rose-500'}
+            color={employee.availabilityPct >= 50 ? 'bg-[#6B8F71]' : 'bg-[#F29C96]'}
           />
         </Card>
 
-        <Card>
-          <div className="text-xs text-slate-500">Current Allocation</div>
-          <div className="text-sm font-semibold text-slate-900 mt-1.5">{employee.currentAllocation}</div>
-          <div className="text-[11px] text-slate-500 mt-2 flex items-center gap-1">
-            <MapPin className="w-3 h-3" />
+        <Card className="bg-linear-to-br from-[#EFEDF4]/75 to-white">
+          <div className="text-xs text-[#78716C]">Current Allocation</div>
+          <div className="text-sm font-semibold text-[#292524] mt-1.5">{employee.currentAllocation}</div>
+          <div className="text-[11px] text-[#78716C] mt-2 flex items-center gap-1">
+            <MapPin className="w-3 h-3 text-[#5B4F82]" />
             {employee.location}
           </div>
         </Card>
 
-        <Card>
-          <div className="text-xs text-slate-500">Experience</div>
-          <div className="text-xl font-bold text-slate-900 mt-1.5 tabular-nums">
+        <Card className="bg-linear-to-br from-[#FFF1EE]/75 to-white">
+          <div className="text-xs text-[#78716C]">Experience</div>
+          <div className="text-2xl font-semibold text-[#292524] mt-1.5 tabular-nums">
             {employee.experienceYears} years
           </div>
-          <div className="text-[11px] text-slate-500 mt-2">
+          <div className="text-[11px] text-[#78716C] mt-2">
             {employee.projectHistory.length} documented internal project(s)
           </div>
         </Card>
 
-        <Card>
-          <div className="text-xs text-slate-500">Evidence Verification</div>
-          <div className="text-xl font-bold text-slate-900 mt-1.5 tabular-nums">
+        <Card className="bg-linear-to-br from-[#E8EFE8]/75 to-white">
+          <div className="text-xs text-[#78716C]">Evidence Verification</div>
+          <div className="text-2xl font-semibold text-[#292524] mt-1.5 tabular-nums">
             {verifiedCount} / {employee.skills.length}
           </div>
-          <div className="text-[11px] text-emerald-700 mt-2 flex items-center gap-1 font-medium">
+          <div className="text-[11px] text-[#2D5A39] mt-2 flex items-center gap-1 font-medium">
             <ShieldCheck className="w-3.5 h-3.5" />
             Verified vs. Self-Reported tracked
           </div>
@@ -323,69 +327,69 @@ export default function EmployeeDetailPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Skill Inventory + Evidence */}
         <Card className="lg:col-span-2">
-          <h2 className="text-sm font-semibold text-slate-900 mb-4">
-            Skill Inventory & Supporting Evidence
+          <h2 className="text-base font-semibold text-[#292524] mb-4">
+            Skill Inventory &amp; Supporting Evidence
           </h2>
           <div className="space-y-3">
             {employee.skills.map((s) => (
               <div
                 key={s.name}
-                className="p-3.5 rounded-xl border border-slate-200/80 bg-slate-50/40"
+                className="p-4 rounded-[20px] border border-[#EAE7E1] bg-[#FDFCF8]"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="text-sm font-semibold text-slate-900">{s.name}</span>
+                    <span className="text-sm font-semibold text-[#292524]">{s.name}</span>
                     <ProficiencyBadge level={s.proficiency} />
                   </div>
                   <div className="flex items-center gap-2">
                     <EvidenceBadge type={s.evidenceType} verified={s.verified} />
-                    <span className="text-[11px] text-slate-400">{s.date}</span>
+                    <span className="text-[11px] text-[#78716C]">{s.date}</span>
                   </div>
                 </div>
-                <p className="text-xs text-slate-600 mt-2">
-                  <span className="font-medium text-slate-700">Evidence:</span> {s.evidenceText}
+                <p className="text-xs text-[#78716C] mt-2 leading-relaxed">
+                  <span className="font-medium text-[#292524]">Evidence:</span> {s.evidenceText}
                 </p>
               </div>
             ))}
           </div>
         </Card>
 
-        {/* Right Column: Project History, Timeline, Learning */}
+        {/* Right Column: Timeline, Project History, Learning */}
         <div className="space-y-6">
-          <Card>
+          <Card className="bg-linear-to-b from-[#E8EFE8]/45 to-white">
             <div className="flex items-center gap-2 mb-3">
-              <Clock className="w-4 h-4 text-blue-600" />
-              <h2 className="text-sm font-semibold text-slate-900">Evidence Timeline</h2>
+              <Clock className="w-4 h-4 text-[#35523C]" />
+              <h2 className="text-sm font-semibold text-[#292524]">Evidence Timeline</h2>
             </div>
             <div className="space-y-3">
               {[...employee.skills]
                 .sort((a, b) => String(b.date).localeCompare(String(a.date)))
                 .map((ev) => (
-                  <div key={`${ev.name}-${ev.date}`} className="border-l-2 border-slate-200 pl-3 py-0.5">
+                  <div key={`${ev.name}-${ev.date}`} className="border-l-2 border-[#B9CEBA] pl-3 py-0.5">
                     <div className="flex items-center justify-between text-[11px]">
-                      <span className="font-semibold text-slate-900">{ev.name}</span>
-                      <span className="text-slate-400 tabular-nums">{ev.date}</span>
+                      <span className="font-semibold text-[#292524]">{ev.name}</span>
+                      <span className="text-[#78716C] tabular-nums">{ev.date}</span>
                     </div>
-                    <div className="text-[11px] text-indigo-700 font-medium">{ev.evidenceType}</div>
-                    <p className="text-xs text-slate-600 mt-0.5">{ev.evidenceText}</p>
+                    <div className="text-[11px] text-[#35523C] font-medium">{ev.evidenceType}</div>
+                    <p className="text-xs text-[#78716C] mt-0.5">{ev.evidenceText}</p>
                   </div>
                 ))}
             </div>
           </Card>
 
-          <Card>
+          <Card className="bg-linear-to-b from-[#EFEDF4]/45 to-white">
             <div className="flex items-center gap-2 mb-3">
-              <Briefcase className="w-4 h-4 text-indigo-600" />
-              <h2 className="text-sm font-semibold text-slate-900">Project History</h2>
+              <Briefcase className="w-4 h-4 text-[#5B4F82]" />
+              <h2 className="text-sm font-semibold text-[#292524]">Project History</h2>
             </div>
             <div className="space-y-3">
               {employee.projectHistory.map((ph, idx) => (
-                <div key={idx} className="border-l-2 border-indigo-200 pl-3 py-0.5">
-                  <div className="text-xs font-semibold text-slate-900">{ph.project}</div>
-                  <div className="text-[11px] text-indigo-700 font-medium">
+                <div key={idx} className="border-l-2 border-[#C9C2DF] pl-3 py-0.5">
+                  <div className="text-xs font-semibold text-[#292524]">{ph.project}</div>
+                  <div className="text-[11px] text-[#5B4F82] font-medium">
                     {ph.role} • {ph.duration}
                   </div>
-                  <p className="text-xs text-slate-600 mt-1">{ph.outcome}</p>
+                  <p className="text-xs text-[#78716C] mt-1">{ph.outcome}</p>
                 </div>
               ))}
             </div>
@@ -393,24 +397,24 @@ export default function EmployeeDetailPage() {
 
           <Card>
             <div className="flex items-center gap-2 mb-3">
-              <BookOpen className="w-4 h-4 text-emerald-600" />
-              <h2 className="text-sm font-semibold text-slate-900">Suggested Learning Paths</h2>
+              <BookOpen className="w-4 h-4 text-[#35523C]" />
+              <h2 className="text-sm font-semibold text-[#292524]">Suggested Learning Paths</h2>
             </div>
-            <p className="text-[11px] text-slate-500 mb-3">
+            <p className="text-[11px] text-[#78716C] mb-3">
               Adjacent capabilities reachable from {employee.name}&apos;s current verified skills:
             </p>
             <div className="space-y-2.5">
               {learningOpportunities.length === 0 ? (
-                <p className="text-xs text-slate-500">All adjacent taxonomy skills already covered.</p>
+                <p className="text-xs text-[#78716C]">All adjacent taxonomy skills already covered.</p>
               ) : (
                 learningOpportunities.map((lp) => (
-                  <div key={lp.skillName} className="p-2.5 rounded-lg bg-slate-50 border border-slate-200/80">
+                  <div key={lp.skillName} className="p-3 rounded-[18px] bg-[#FDFCF8] border border-[#EAE7E1]">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-semibold text-slate-900">{lp.skillName}</span>
-                      <span className="text-[11px] text-indigo-600 font-medium">{lp.weeks} weeks</span>
+                      <span className="font-semibold text-[#292524]">{lp.skillName}</span>
+                      <span className="text-[11px] text-[#35523C] font-medium">{lp.weeks} weeks</span>
                     </div>
-                    <div className="text-[11px] text-slate-600 mt-0.5">{lp.course}</div>
-                    <div className="text-[10px] text-slate-400 mt-0.5">{lp.provider}</div>
+                    <div className="text-[11px] text-[#78716C] mt-0.5">{lp.course}</div>
+                    <div className="text-[10px] text-[#78716C]/80 mt-0.5">{lp.provider}</div>
                   </div>
                 ))
               )}
